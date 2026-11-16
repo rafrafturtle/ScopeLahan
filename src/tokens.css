@@ -1,0 +1,38 @@
+:root {
+  --paper: oklch(95.9% .015 85);
+  --paper-deep: oklch(92.7% .022 82);
+  --ink: oklch(28.4% .019 65);
+  --muted: oklch(45% .025 65);
+  --line: oklch(43% .034 66 / .19);
+  --line-dark: oklch(43% .034 66 / .32);
+  --brown: oklch(43.8% .045 62);
+  --brown-edge: oklch(37% .04 62);
+  --brown-text: oklch(44% .055 65);
+  --on-brown: oklch(96% .015 85);
+  --on-brown-muted: oklch(85% .025 78);
+  --nav-hover: oklch(98% .015 85 / .07);
+  --nav-active: oklch(98% .015 85 / .12);
+  --nav-border: oklch(98% .015 85 / .18);
+  --green: oklch(44% .055 141);
+  --green-hover: oklch(38% .055 141);
+  --green-pressed: oklch(33% .045 141);
+  --on-green: oklch(98% .008 90);
+  --green-tint: oklch(92% .021 116);
+  --green-line: oklch(44% .055 141 / .22);
+  --brass-light: oklch(78% .095 82);
+  --focus: oklch(60% .14 65);
+  --selection: oklch(84% .055 105);
+  --sketch-paper: oklch(92% .032 88);
+  --sketch-ink: oklch(39% .045 137);
+  --sketch-contour: oklch(67% .045 110);
+  --sketch-land: oklch(78% .055 112);
+  --sketch-water: oklch(39% .045 158);
+  --sketch-bank: oklch(69% .06 125);
+  --sketch-highlight: oklch(68% .04 153);
+  --font-body: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+  --font-mono: 'Cascadia Code', Consolas, monospace;
+  --sidebar-width: 242px;
+  --duration: 160ms ease;
+  font-variant-numeric: tabular-nums;
+}
