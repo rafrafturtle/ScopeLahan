@@ -1,7 +1,6 @@
-export function FieldSketch({ compact = false }: { compact?: boolean }) {
+export function FieldSketch() {
   return (
-    <figure className={`field-sketch ${compact ? 'compact' : ''}`}>
-      <div className="plate-header"><span>CATATAN PENGAMATAN</span><span>LEMBAR 01</span></div>
+    <figure className="field-sketch">
       <svg viewBox="0 0 520 370" role="img" aria-labelledby="sketch-title sketch-desc">
         <title id="sketch-title">Skema bentang dengan alur berkelok dan pola petak</title>
         <desc id="sketch-desc">Gambar konseptual untuk mengamati bentuk, pola, dan konteks. Tidak menggambarkan lokasi nyata.</desc>
@@ -30,10 +29,8 @@ export function FieldSketch({ compact = false }: { compact?: boolean }) {
         <path d="M235-25C170 28 286 75 252 117S165 141 176 183 294 213 262 259 183 308 222 395" fill="none" stroke="var(--sketch-highlight)" strokeWidth="1.5" />
         <g fill="none" stroke="var(--sketch-ink)" strokeWidth="1.2">
           <circle cx="205" cy="174" r="6" /><path d="M199 174H90V148" /><circle cx="386" cy="259" r="6" /><path d="M392 259H462V335" />
-          <path d="M18 43V18H43M477 18h25v25M18 327v25h25M477 352h25v-25" />
         </g>
-        <g fill="var(--sketch-ink)" fontFamily="system-ui, sans-serif" fontSize="11" letterSpacing="1.5"><text x="65" y="138">BENTUK</text><text x="427" y="349">POLA</text></g>
-        <g transform="translate(417 42)" fill="none" stroke="var(--sketch-ink)" strokeWidth="1.2"><circle r="22" /><path d="M0-16V16M-16 0H16M0-16l4 10-4-2-4 2Z" /></g>
+        <g fill="var(--sketch-ink)" fontFamily="system-ui, sans-serif" fontSize="16"><text x="65" y="138">Bentuk</text><text x="427" y="349">Pola</text></g>
       </svg>
       <figcaption><span className="sketch-dot" />Ilustrasi skematis, bukan citra satelit</figcaption>
     </figure>

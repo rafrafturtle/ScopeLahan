@@ -1,63 +1,147 @@
-import { ArrowRight, ArrowLeft, ArrowUpRight, BookOpen, ScanEye, Scan, Tags, MessageSquareText, Compass, Leaf, MoveUpRight } from 'lucide-react'
+import { ArrowRight, ArrowLeft, BookOpen, ScanEye, Tags, MessageSquareText } from 'lucide-react'
+
 import { Link, useParams } from 'react-router-dom'
+
 import { FieldSketch } from '../components/FieldSketch'
-import { materials, sources } from '../features/materials/content'
-import type { SourceId } from '../features/materials/content'
+
+import { LandscapeExplorer, PerspectiveExample, VisualFigure } from '../components/Visuals'
+
+import { materials } from '../features/materials/content'
+
+
+
+import { chapterVisuals, photos, satelliteVisual } from '../features/materials/visuals'
+
+import { TeachingExample } from '../features/materials/TeachingExample'
+
+import { KnowledgeCheck } from '../features/materials/KnowledgeCheck'
+
+
+
+
+import { playableCases } from '../features/investigation/caseRegistry'
+import { ResumePanel } from '../features/investigation/ResumePanel'
+
+
 
 const steps = [
-  { title: 'Pelajari', description: 'Bekali diri dengan dasar citra dan lahan basah.', icon: BookOpen },
-  { title: 'Amati', description: 'Temukan bentuk, pola, dan petunjuk di sekitarnya.', icon: ScanEye },
-  { title: 'Identifikasi', description: 'Tentukan lokasi dan dugaan jenis objek.', icon: Tags },
-  { title: 'Evaluasi', description: 'Tinjau ketepatan dan pahami penjelasannya.', icon: MessageSquareText },
+
+  { title: 'Pelajari konsep', icon: BookOpen },
+
+  { title: 'Amati petunjuk', icon: ScanEye },
+
+  { title: 'Tentukan identifikasi', icon: Tags },
+
+  { title: 'Tinjau pembahasan', icon: MessageSquareText },
+
 ]
 
-function MaterialList({ preview = false }: { preview?: boolean }) {
-  return <div className="material-list">{materials.map(material => <Link key={material.slug} className="material-row" to={`/materi/${material.slug}`}><span className="material-number">{material.number}</span><div><span className="row-kicker">{preview ? 'CATATAN DASAR' : 'MATERI PEMBELAJARAN'}</span><h3>{material.title}</h3><p>{material.description}</p></div><ArrowUpRight className="row-arrow" size={23} aria-hidden="true" /></Link>)}</div>
+
+
+function MaterialList() {
+
+  return <ol className="chapter-cards">{materials.map(material => {
+
+    const asset = chapterVisuals[material.thumbnail]
+
+    return <li key={material.slug}><Link className="chapter-card" to={`/materi/${material.slug}`}>
+
+      <div className="chapter-card-image"><img src={asset.smallSrc ?? asset.src} width={asset.width} height={asset.height} alt="" loading="lazy" /></div>
+
+      <div className="chapter-card-body"><p className="eyebrow"><span className="chapter-card-index">Bab {material.number}</span><span>{material.sections.length} subbab</span></p><h3>{material.title}</h3><p>{material.description}</p></div>
+
+      <span className="chapter-card-action">Buka bab <ArrowRight size={18} aria-hidden="true" /></span>
+
+    </Link></li>
+
+  })}</ol>
+
 }
+
+
 
 export function HomePage() {
+
   return <>
-    <section className="hero">
-      <div className="hero-copy"><p className="eyebrow"><span />RUANG BELAJAR & EKSPLORASI</p><h1 tabIndex={-1}>Setiap bentang<br />punya <em>cerita.</em></h1><p className="hero-description">Belajar mengenali lahan basah lewat citra satelit. Baca petunjuknya, hubungkan buktinya, lalu susun identifikasimu.</p><div className="actions"><Link className="button primary" to="/materi">Pelajari Materi <ArrowRight size={18} aria-hidden="true" /></Link><Link className="button secondary" to="/penyelidikan">Mulai Penyelidikan <ArrowUpRight size={17} aria-hidden="true" /></Link></div><p className="hero-footnote">Untuk mahasiswa yang ingin melihat lebih dari sekadar warna.</p></div>
-      <div className="hero-visual"><FieldSketch /><div className="visual-note"><span aria-hidden="true">↳</span> Jangan buru-buru menebak. Mulai dengan mengamati.</div></div>
-    </section>
-    <section className="learning-path" aria-labelledby="path-heading"><div className="section-heading"><div><p className="eyebrow">CARA KITA BELAJAR</p><h2 id="path-heading">Dari petunjuk menjadi pemahaman.</h2></div><span className="section-aside">Satu langkah pada satu waktu.</span></div><ol className="steps">{steps.map(({ title, description, icon: Icon }, index) => <li key={title}><div className="step-top"><Icon size={23} strokeWidth={1.5} aria-hidden="true" /><span>0{index + 1}</span></div><h3>{title}</h3><p>{description}</p></li>)}</ol></section>
-    <section className="home-materials" aria-labelledby="materials-heading"><div className="section-heading"><div><p className="eyebrow">BEKAL SEBELUM MENYELIDIKI</p><h2 id="materials-heading">Buka catatan pertamamu.</h2></div><Link className="text-link" to="/materi">Semua materi <ArrowRight size={17} aria-hidden="true" /></Link></div><MaterialList preview /></section>
-    <aside className="field-reminder"><Leaf size={29} strokeWidth={1.4} aria-hidden="true" /><div><h2>Warna adalah petunjuk, bukan kesimpulan.</h2><p>Gabungkan bentuk, tekstur, pola, dan konteks. Identifikasi yang baik dimulai dari bukti yang saling mendukung.</p></div><Link to="/materi/membaca-petunjuk-pada-citra" aria-label="Baca materi petunjuk visual"><ArrowUpRight aria-hidden="true" /></Link></aside>
+
+    <section className="workspace-welcome"><div><span className="eyebrow">Ruang belajar</span><h1 tabIndex={-1}>Selamat datang di ScopeLahan.</h1><p>Mulai dari konsep, temukan petunjuk pada citra, lalu coba identifikasimu.</p><div className="actions"><Link className="button primary" to="/materi">Pelajari Materi <ArrowRight size={18} aria-hidden="true" /></Link><Link className="button secondary" to="/penyelidikan">Mulai Penyelidikan <ArrowRight size={18} aria-hidden="true" /></Link></div></div><VisualFigure asset={satelliteVisual} caption="Citra nyata untuk belajar mengamati bentuk dan keterhubungan." eager /></section>
+
+    <ResumePanel />
+
+    <section aria-labelledby="materials-heading" className="learning-section"><div className="section-heading"><span className="eyebrow">Dasar pengamatanmu</span><h2 id="materials-heading">Kenali tiga bab pembelajaran</h2><p>Belum tahu mulai dari mana? Ikuti urutannya, lalu mulai penyelidikan.</p></div><MaterialList /></section>
+
+    <section className="how-to" aria-labelledby="how-heading"><h2 id="how-heading">Cara belajar</h2><ol>{steps.map(({ title, icon: Icon }) => <li key={title}><Icon size={20} aria-hidden="true" /><span>{title}</span></li>)}</ol></section>
+
   </>
+
 }
+
+
 
 export function MaterialsPage() {
-  return <><div className="page-intro"><p className="eyebrow">BUKU LAPANGAN / MATERI DASAR</p><h1 tabIndex={-1}>Bekal untuk<br /><em>melihat lebih jeli.</em></h1><p>Tiga catatan pengantar untuk mengenali citra satelit, memahami lahan basah, dan membaca petunjuk visual. Mulai berurutan atau buka topik yang ingin kamu pelajari.</p></div><MaterialList /><aside className="note"><BookOpen size={23} aria-hidden="true" /><div><h2>Pelajari tanpa terburu-buru.</h2><p>Setiap materi menyertakan pertanyaan refleksi dan rujukan. Belum ada pencatatan kemajuan belajar pada tahap ini.</p></div></aside><Link className="text-link" to="/penyelidikan">Kenali alur penyelidikan <ArrowRight size={18} aria-hidden="true" /></Link></>
+
+  return <><header className="page-intro"><span className="eyebrow">Daftar Bab</span><h1 tabIndex={-1}>Materi pembelajaran</h1><p>Dari dasar citra hingga petunjuk visual. Pilih bab, lalu gunakan subbab di Daftar Bab untuk menelusuri topiknya.</p></header><section aria-labelledby="lesson-order"><div className="section-heading"><h2 id="lesson-order">Ikuti urutan pembelajaran</h2></div><MaterialList /></section><div className="overview-next"><p>Setiap bab memiliki tujuan belajar, contoh pengamatan, tiga pertanyaan opsional, dan rujukan.</p><Link className="text-link" to="/penyelidikan">Mulai Penyelidikan <ArrowRight size={18} aria-hidden="true" /></Link></div></>
+
 }
 
-function SourceLinks({ ids }: { ids: SourceId[] }) {
-  return <ul className="source-links">{ids.map(id => <li key={id}><a href={sources[id].url} target="_blank" rel="noreferrer">{sources[id].publisher}: {sources[id].title}<ArrowUpRight size={15} aria-hidden="true" /><span className="sr-only"> (tab baru)</span></a></li>)}</ul>
-}
+
 
 export function MaterialPage() {
+
   const { slug } = useParams()
+
   const index = materials.findIndex(material => material.slug === slug)
+
   const material = materials[index]
+
   if (!material) return <NotFoundPage />
+
+  const previous = materials[index - 1]
+
   const next = materials[index + 1]
-  return <article className="lesson"><Link className="back-link" to="/materi"><ArrowLeft size={16} aria-hidden="true" />Semua materi</Link><header className="page-intro"><p className="eyebrow">CATATAN {material.number} / MATERI DASAR</p><h1 tabIndex={-1}>{material.title}</h1><p>{material.description}</p></header><aside className="takeaway"><span>PEGANGAN UTAMA</span><p>{material.takeaway}</p></aside><div className="lesson-body">{material.sections.map(section => <section key={section.heading}><h2>{section.heading}</h2><p>{section.body}</p>{section.points && <ul>{section.points.map(point => <li key={point}>{point}</li>)}</ul>}</section>)}{index === 2 && <FieldSketch compact />}<section className="reflection"><p className="eyebrow">BERHENTI SEJENAK & PIKIRKAN</p><h2>{material.reflection.question}</h2><details><summary>Baca penjelasan</summary><p>{material.reflection.answer}</p></details></section><section className="lesson-sources"><h2>Sumber catatan</h2><p>Ringkasan disusun dari sumber berikut. Status verifikasi tersedia di halaman tentang.</p><SourceLinks ids={material.sourceIds} /></section></div><div className="lesson-pagination"><Link className="back-link" to="/materi"><ArrowLeft size={16} aria-hidden="true" />Daftar materi</Link><Link className="button primary" to={next ? `/materi/${next.slug}` : '/penyelidikan'}>{next ? 'Materi berikutnya' : 'Kenali penyelidikan'}<ArrowRight size={17} aria-hidden="true" /></Link></div></article>
+
+  return <article className="lesson">
+
+    <nav className="breadcrumbs" aria-label="Jejak halaman"><Link to="/materi">Ikhtisar semua bab</Link><span aria-hidden="true">/</span><span aria-current="page">Bab {material.number}</span></nav>
+
+    <header className="page-intro"><span className="eyebrow">Bab {material.number} · {material.sections.length} subbab</span><h1 tabIndex={-1}>{material.title}</h1><p>{material.description}</p></header>
+
+    <section className="objectives" aria-labelledby="objectives-heading"><h2 id="objectives-heading">Tujuan belajar</h2><ul>{material.objectives.map(objective => <li key={objective}>{objective}</li>)}</ul></section>
+
+    <div className="lesson-body">{material.sections.map(section => <section key={section.id} className="lesson-section"><h2 id={section.id} tabIndex={-1}>{section.heading}</h2><p>{section.body}</p>{section.paragraphs?.map(paragraph => <p key={paragraph}>{paragraph}</p>)}{section.points && <ul>{section.points.map(point => <li key={point}>{point}</li>)}</ul>}
+
+      {section.visual === 'perspective' && <PerspectiveExample />}
+
+      {section.visual === 'landscapes' && <LandscapeExplorer lesson />}
+
+      {section.visual === 'observation' && <div className="chapter-observation"><VisualFigure asset={satelliteVisual} caption="Citra Mahakam tanpa penanda. Amati bentuk alur dan petak sebelum membaca contoh deteksi di bawah." /><p>Yang dapat dicatat dari gambar: bentuk memanjang, sambungan antarcabang, dan susunan petak. Jenis objek dan penggunaan lahannya memerlukan konteks serta rujukan.</p></div>}
+
+      {section.visual === 'teaching' && <><TeachingExample key={material.slug} /><section className="lesson-illustration" aria-label="Bandingkan dengan skema"><h3>Bandingkan dengan skema</h3><FieldSketch /></section></>}
+
+    </section>)}
+
+      <aside className="takeaway"><h2>Hal yang perlu diingat</h2><p>{material.takeaway}</p></aside>
+
+      <KnowledgeCheck key={material.slug} chapterId={material.slug} />
+
+      <p className="lesson-sources"><Link className="text-link" to="/kredit">Kredit & Referensi</Link></p>
+
+    </div>
+
+    <nav className="lesson-pagination" aria-label="Bab sebelum dan sesudah"><Link className="back-link" to={previous ? `/materi/${previous.slug}` : '/materi'}><ArrowLeft size={17} aria-hidden="true" />{previous ? 'Bab sebelumnya' : 'Ikhtisar semua bab'}</Link><Link className="button primary" to={next ? `/materi/${next.slug}` : '/penyelidikan'}>{next ? 'Bab berikutnya' : 'Mulai Penyelidikan'}<ArrowRight size={18} aria-hidden="true" /></Link></nav>
+
+  </article>
+
 }
 
-export function InvestigationPage() {
-  const instructions = [
-    { title: 'Amati citranya', body: 'Periksa seluruh gambar. Cari bentuk, rona, tekstur, pola, dan hubungan antarobjek sebelum memilih target.', icon: ScanEye },
-    { title: 'Tandai dengan persegi panjang', body: 'Seret dari satu sudut ke sudut lainnya untuk mengelilingi objek. Area pilihan berbentuk persegi panjang.', icon: Scan },
-    { title: 'Pilih klasifikasi objek', body: 'Pilih jenis objek yang paling didukung oleh petunjuk visual dan konteksnya.', icon: Tags },
-    { title: 'Kirim dan pelajari penjelasan', body: 'Tinjau ketepatan lokasi dan klasifikasi secara terpisah, lalu baca alasan di balik hasilnya.', icon: MessageSquareText },
-  ]
-  return <><div className="page-intro"><p className="eyebrow">PENYELIDIKAN / PENGANTAR</p><h1 tabIndex={-1}>Dari pengamat<br />menjadi <em>penyelidik.</em></h1><p>Setelah mengenal petunjuk visual, kamu akan berlatih menandai objek pada citra dan menjelaskan dugaanmu. Inilah alur latihan yang sedang disiapkan.</p></div><div className="investigation-layout"><ol className="instruction-list">{instructions.map(({ title, body, icon: Icon }, index) => <li key={title}><span className="instruction-number">0{index + 1}</span><div><Icon size={21} aria-hidden="true" /><h2>{title}</h2><p>{body}</p></div></li>)}</ol><aside className="preparation"><Compass size={38} strokeWidth={1.2} aria-hidden="true" /><p className="eyebrow">CATATAN PENGEMBANGAN</p><h2>Kasus interaktif<br />sedang disiapkan.</h2><p>Citra, batas target, dan bukti klasifikasi perlu dikurasi terlebih dahulu. Belum ada kasus yang dapat dimainkan pada tahap ini.</p><Link className="button primary" to="/materi">Siapkan bekal materi <ArrowRight size={17} aria-hidden="true" /></Link></aside></div><section className="evaluation-note"><p className="eyebrow">CARA MEMBACA HASIL NANTINYA</p><h2>Lokasi dan jenis objek, dua hal berbeda.</h2><div className="evaluation-columns"><div><h3>Ketepatan lokasi</h3><p>Rencana awal memakai <abbr title="Intersection over Union">IoU</abbr>: luas irisan kotak pilihan dan kotak acuan dibagi luas gabungannya. Ambang awal ≥ 0,50 masih perlu diuji pada citra nyata.</p></div><div><h3>Ketepatan klasifikasi</h3><p>Jenis objek harus sesuai dengan acuan terverifikasi. Jawaban sepenuhnya benar memerlukan lokasi dan klasifikasi yang tepat. Bobot skor akhir belum ditentukan.</p></div></div><p className="small-print">Kotak pembatas dapat kurang mewakili objek memanjang atau melengkung. Ambang ini merupakan konvensi awal, bukan ukuran kebenaran ekologis.</p></section></>
-}
+
 
 export function AboutPage() {
-  return <><div className="page-intro"><p className="eyebrow">TENTANG / TUJUAN & RUJUKAN</p><h1 tabIndex={-1}>Rasa ingin tahu.<br /><em>Berpijak pada bukti.</em></h1><p>ScopeLahan adalah permainan edukasi berbasis web untuk mahasiswa yang belajar mengidentifikasi lahan basah melalui citra satelit.</p></div><div className="about-body"><section><h2>Belajar membaca, bukan sekadar menebak.</h2><p>Pembelajaran dimulai dari dasar interpretasi citra, dilanjutkan pengenalan lahan basah, contoh beranotasi, latihan terarah, tantangan identifikasi, dan penjelasan hasil. Tahap pengembangan ini menyediakan fondasi aplikasi dan materi pengantar.</p><p>Tujuannya adalah melatih pengamatan dan penalaran. Dugaan dari citra perlu dibedakan dari klasifikasi yang sudah didukung bukti.</p></section><section><h2>Yang tersedia saat ini</h2><p>Tiga materi dasar dan pengantar alur penyelidikan dapat dibuka tanpa akun. Kasus interaktif, evaluasi jawaban, dan penyimpanan kemajuan belum tersedia.</p><p>Cakupan Indonesia serta kategori sungai, rawa, mangrove, dan sawah masih merupakan asumsi awal. Pilihan autentikasi Google melalui Supabase dengan mode tamu belum diputuskan dan belum diterapkan.</p></section><section id="sumber"><p className="eyebrow">JEJAK RUJUKAN</p><h2>Sumber untuk catatan ini.</h2><p>Materi diringkas dalam bahasa Indonesia. Sumber mendukung konsep dasar, bukan memverifikasi objek pada gambar tertentu.</p><div className="reference-list">{Object.entries(sources).map(([id, source]) => <div key={id}><span className="reference-publisher">{source.publisher}</span><h3><a href={source.url} target="_blank" rel="noreferrer">{source.title}<ArrowUpRight size={17} aria-hidden="true" /><span className="sr-only"> (tab baru)</span></a></h3><p>{source.note}</p><span className="verification">{id === 'ramsar' ? 'Verifikasi terbatas: ringkasan terindeks' : 'Konsep diperiksa pada sumber'} · 16 November 2026</span></div>)}</div></section><section><h2>Transparansi ilustrasi</h2><p>Skema bentang dan tanda merek dibuat khusus untuk ScopeLahan. Skema bukan citra satelit, tidak mewakili lokasi nyata, dan tidak dipakai sebagai bukti klasifikasi. Koleksi citra pembelajaran masih perlu dikurasi beserta sumber, izin, dan penjelasannya.</p></section></div></>
+  return <><section className="about-intro"><header className="page-intro"><h1 tabIndex={-1}>Tentang ScopeLahan</h1><p>Belajar mengenali lahan basah dari bentuk, pola, dan hubungan antarobjek pada citra satelit.</p></header><VisualFigure asset={photos.mangrove} caption="Contoh vegetasi pesisir Sundarbans." /></section><div className="about-body"><section><h2>Amati, tandai, lalu periksa alasanmu</h2><p>Tiga bab membantumu memahami citra, ragam lahan basah, dan petunjuk visual. Dalam permainan, {playableCases.length} kasus diacak bergiliran. Lokasi dan jenis objek harus tepat untuk melanjutkan.</p></section><section><h2>Belajar dari perbandingan</h2><p>Sesudah menjawab, bandingkan kotakmu dengan acuan dan baca alasannya. Contoh dapat muncul kembali. Hitungan jawaban beruntun membantu mengikuti permainan, bukan mengukur penguasaan.</p></section><section><h2>Di browser ini</h2><p>Permainan dapat dilanjutkan dari perangkat yang sama bila penyimpanan tersedia. Tidak perlu akun. Riwayat belum tersinkron ke perangkat lain.</p></section><Link className="button secondary" to="/kredit">Kredit & Referensi</Link></div></>
 }
 
 export function NotFoundPage() {
-  return <section className="not-found"><span className="eyebrow">CATATAN TIDAK DITEMUKAN / 404</span><MoveUpRight size={64} strokeWidth={1} aria-hidden="true" /><h1 tabIndex={-1}>Sepertinya kita<br /><em>keluar jalur.</em></h1><p>Halaman yang kamu cari tidak tersedia. Kembali ke beranda atau buka materi untuk melanjutkan penjelajahan.</p><div className="actions"><Link className="button primary" to="/">Kembali ke beranda <ArrowRight size={17} aria-hidden="true" /></Link><Link className="button secondary" to="/materi">Buka materi</Link></div></section>
+
+  return <section className="page-intro not-found"><p className="error-code">404</p><h1 tabIndex={-1}>Halaman tidak ditemukan</h1><p>Halaman yang kamu cari tidak tersedia. Kembali ke beranda atau buka daftar materi.</p><div className="actions"><Link className="button primary" to="/beranda">Kembali ke beranda <ArrowRight size={18} aria-hidden="true" /></Link><Link className="button secondary" to="/materi">Buka materi</Link></div></section>
+
 }

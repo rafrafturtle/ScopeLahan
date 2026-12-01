@@ -1,0 +1,18 @@
+import { Link } from 'react-router-dom'
+import { sources } from '../features/materials/content'
+import { photos } from '../features/materials/visuals'
+import { satelliteCredits } from '../features/materials/credits'
+
+const originalTitles: Record<keyof typeof photos, string> = {
+  river: 'Mahakam at Samarinda', waterlogged: 'Surreal swamp', mangrove: 'Mangrove forests', rice: 'Rice Field - Indonesia', ponds: 'Fish Farming Ponds',
+}
+export function CreditsPage() {
+  return <article className="credits-page"><header className="page-intro"><h1 tabIndex={-1}>Kredit & Referensi</h1><p>Pencipta gambar, ketentuan penggunaan, dan bacaan yang mendukung materi ScopeLahan.</p></header>
+    <section aria-labelledby="citra-satelit"><h2 id="citra-satelit" tabIndex={-1}>Citra satelit</h2>{satelliteCredits.map(({ id, exercise }) => <section key={id} className="credit-entry"><h3 id={id} tabIndex={-1}>{exercise.location}</h3><p>{exercise.attribution}</p><p>{exercise.image.sensor} · {exercise.acquiredOn}. Citra dipotong untuk pembelajaran; warna dan proporsi dipertahankan.</p><div className="actions"><a className="text-link" href={exercise.sourceArticle} target="_blank" rel="noreferrer">Lihat citra dan keterangan asli (tab baru)</a><a className="text-link" href={exercise.usageReference} target="_blank" rel="noreferrer">Ketentuan penggunaan (tab baru)</a></div></section>)}</section>
+    <section><h2>Peta pendukung interpretasi</h2><p>ESA WorldCover 2021 v200 — Zanaga dkk. (2022). © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. <a href="https://doi.org/10.5281/zenodo.7254221">Data dan sitasi</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Potongan peta diselaraskan dengan nearest-neighbor untuk pemeriksaan, tidak ditampilkan sebagai foto permainan. Tahun peta berbeda dari citra Sentinel 2024; WorldCover memakai GMW sebagai sumber bantu sehingga dukungannya tidak sepenuhnya independen.</p><p>©Global Mangrove Watch, v4.1.12, extent 2024. <a href="https://www.eorc.jaxa.jp/ALOS/en/dataset/gmw_e.htm">Sumber dan ketentuan GMW</a>. Peta tahunan 30 m dan anotasi pengembang bukan konfirmasi lapangan atau tinjauan ahli.</p></section>
+    <section><h2>Foto ilustratif</h2><p>Foto-foto ini berasal dari lokasi terpisah dari tantangan satelit. Semuanya diperkecil proporsional dan disimpan ulang sebagai JPEG; tidak dipotong atau diubah warnanya.</p>{Object.entries(photos).map(([id, photo]) => <section className="credit-entry" key={id}><h3 id={`foto-${id}`} tabIndex={-1}>{originalTitles[id as keyof typeof photos]}</h3><p>{photo.creator} · {photo.location}</p><div className="actions"><a className="text-link" href={photo.source} target="_blank" rel="noreferrer">Foto asli dan pencipta (tab baru)</a><a className="text-link" href={photo.licenseUrl} target="_blank" rel="noreferrer">{photo.license} (tab baru)</a></div><p>Perubahan: ukuran diperkecil. Lisensi foto tetap berlaku pada salinannya.</p></section>)}</section>
+    <section><h2>Referensi pembelajaran</h2><ul className="source-links">{Object.entries(sources).filter(([, source]) => !source.url.startsWith('/')).map(([id, source]) => <li key={id}><a href={source.url} target="_blank" rel="noreferrer">{source.publisher}: {source.title} (tab baru)</a></li>)}</ul></section>
+    <section><h2>Batas penggunaan contoh</h2><p>Penanda kotak membantu membandingkan jawaban, bukan menetapkan batas ekologis persis. Citra merekam waktu tertentu; kondisi sekarang dapat berbeda. Kredit tidak menyiratkan dukungan pencipta atau penyedia kepada ScopeLahan.</p></section>
+    <Link className="button secondary" to="/tentang">Tentang ScopeLahan</Link>
+  </article>
+}

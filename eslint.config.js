@@ -5,7 +5,7 @@ import refresh from 'eslint-plugin-react-refresh'
 import globals from 'globals'
 
 export default tseslint.config(
-  { ignores: ['dist', 'node_modules', '.verification'] },
+  { ignores: ['dist', 'node_modules', '.verification', '.venv-imagery*/**'] },
   js.configs.recommended,
   tseslint.configs.recommended,
   {

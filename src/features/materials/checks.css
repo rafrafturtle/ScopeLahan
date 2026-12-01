@@ -1,0 +1,23 @@
+.knowledge-check { border-block: 1px solid var(--line-dark); padding-block: 28px; margin-block: 28px; }
+.knowledge-check > h2 { margin-top: 0; }
+.knowledge-check h3[tabindex] { scroll-margin-top: calc(var(--header-height) + 24px); }
+.check-layout { display: grid; gap: 24px; align-items: start; }
+.check-layout.has-image { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.check-layout > * { min-width: 0; }
+.check-figure { margin: 0; }
+.check-image { position: relative; }
+.check-image img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.check-figure figcaption { margin-top: 10px; }
+.check-annotation { position: absolute; border: 3px solid var(--reference-outline); box-shadow: 0 0 0 1px var(--ink); pointer-events: none; }
+.check-options { border: 0; padding: 0; margin: 0 0 18px; min-width: 0; }
+.check-options legend { font-weight: 600; margin-bottom: 14px; line-height: 1.6; }
+.check-options label { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 10px 12px; margin-bottom: 10px; border: 1px solid var(--line-dark); border-radius: 5px; cursor: pointer; }
+.check-options label:has(:checked) { background: var(--green-tint); border-color: var(--green); }
+.check-options input { width: 18px; height: 18px; margin: 0; accent-color: var(--green); flex-shrink: 0; }
+.check-options:disabled label { cursor: default; }
+.check-feedback { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 18px; }
+.check-feedback h3 { margin-top: 0; }
+.check-feedback .actions { gap: 10px; }
+.check-repeat { padding-left: 12px; border-left: 3px solid var(--brass-light); }
+@media (max-width: 1000px) { .check-layout.has-image { grid-template-columns: minmax(0, 1fr); } .check-figure { max-width: 560px; } }
+@media (max-width: 760px) { .knowledge-check h3[tabindex] { scroll-margin-top: 16px; } .knowledge-check { padding-block: 22px; } }
